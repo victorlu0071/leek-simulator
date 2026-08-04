@@ -12,6 +12,10 @@
  *   4. querySelector / querySelectorAll 只实现 #id / .class / tag 三种简单后代选择
  *      （递归遍历 children）——测试断言禁止写复合选择器（如 '#a .b'），
  *      需要先 getElementById 拿容器再在其上查 .class。
+ *   5. select 的 value setter 校验 option 集合：非法值按浏览器语义置 ''
+ *      （浏览器表现为 value='' / selectedIndex=-1；stub 对齐「置空」，不抛错）。
+ *      另有：textContent 清空时同步注销子孙 id（浏览器中 getElementById 不再命中）；
+ *      appendChild 先从旧父摘除（浏览器为移动节点语义）。
  *
  * 故意不实现：innerHTML、classList、dataset、style、removeChild。
  * 实现代码若误用会直接抛 TypeError，等于白送一道红线检查（头注释提及不算赋值形态）。
@@ -44,6 +48,17 @@ function createDocument() {
       }
     })(rootEl);
     return out;
+  }
+
+  // 子树摘除：递归注销 idMap 中的子孙 id 并清 parentNode（对齐浏览器 detach 语义）
+  function unregisterSubtree(node) {
+    if (node._id) {
+      delete idMap[node._id];
+    }
+    node.parentNode = null;
+    for (var i = 0; i < node.children.length; i++) {
+      unregisterSubtree(node.children[i]);
+    }
   }
 
   function makeElement(tag) {
@@ -83,12 +98,31 @@ function createDocument() {
       },
       set: function (v) {
         for (var i = 0; i < el.children.length; i++) {
-          el.children[i].parentNode = null; // 保真点 1：赋值即清空 children
+          unregisterSubtree(el.children[i]); // 保真点 1：清空 children 并注销子孙 id
         }
         el.children = [];
         el._text = String(v);
       }
     });
+
+    // 保真点 5：select.value 校验 option 集合，非法值置 ''（浏览器语义，不抛错）
+    if (el.tagName === 'SELECT') {
+      el._value = '';
+      Object.defineProperty(el, 'value', {
+        get: function () { return el._value; },
+        set: function (v) {
+          var options = queryAll(el, 'option');
+          var ok = false;
+          for (var i = 0; i < options.length; i++) {
+            if (options[i].value === v) {
+              ok = true;
+              break;
+            }
+          }
+          el._value = ok ? v : '';
+        }
+      });
+    }
 
     el.setAttribute = function (name, value) { el._attrs[name] = String(value); };
     el.getAttribute = function (name) {
@@ -96,6 +130,13 @@ function createDocument() {
     };
 
     el.appendChild = function (child) {
+      if (child.parentNode) { // 浏览器语义：先从旧父摘除（移动而非复制）
+        var oldSiblings = child.parentNode.children;
+        var idx = oldSiblings.indexOf(child);
+        if (idx !== -1) {
+          oldSiblings.splice(idx, 1);
+        }
+      }
       child.parentNode = el;
       el.children.push(child);
       return child;

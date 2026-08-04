@@ -174,18 +174,35 @@ results.renderError(probe);
 check('防御：renderError → 错误条文案', probe.textContent === '推演出现异常，请点击「重置为默认值」后重试。');
 
 // ── 断言组 (7) 静态红线扫描 ─────────────────────────────────────────
+// import/export 红线按行扫描并跳过注释行（//、/*、* 开头），降低注释正文误报；
+// 正则覆盖 import( 动态导入、import{/export{ 无空格解构及裸 specifier 写法
 var REDLINES = [
-  ['innerHTML', /innerHTML/],
-  ['insertAdjacentHTML', /insertAdjacentHTML/],
-  ['import（ES 模块）', /(^|\s)import\s/m],
-  ['export（ES 模块）', /(^|\s)export\s/m],
-  ['fetch(', /fetch\(/],
-  ['XMLHttpRequest', /XMLHttpRequest/]
+  ['innerHTML', /innerHTML/, false],
+  ['insertAdjacentHTML', /insertAdjacentHTML/, false],
+  ['import（ES 模块/动态导入）', /\bimport(?:\s*[\({'"]|\s+[A-Za-z_$])/, true],
+  ['export（ES 模块）', /\bexport(?:\s*[{*]|\s+(?:default|const|let|var|function|class)\b)/, true],
+  ['fetch(', /fetch\(/, false],
+  ['XMLHttpRequest', /XMLHttpRequest/, false]
 ];
+// skipComments=true 的红线只在非注释行内匹配（命中即返回 true）
+function hitsCodeLine(src, re) {
+  var lines = src.split('\n');
+  for (var i = 0; i < lines.length; i++) {
+    var t = lines[i].replace(/^\s+/, '');
+    if (t.indexOf('//') === 0 || t.indexOf('/*') === 0 || t.charAt(0) === '*') {
+      continue; // 注释行不参与匹配
+    }
+    if (re.test(lines[i])) {
+      return true;
+    }
+  }
+  return false;
+}
 ['src/ui/form.js', 'src/ui/results.js'].forEach(function (rel) {
   var src = fs.readFileSync(path.join(__dirname, '..', rel), 'utf8');
   REDLINES.forEach(function (pair) {
-    check('红线：' + rel + ' 不含 ' + pair[0], !pair[1].test(src));
+    var hit = pair[2] ? hitsCodeLine(src, pair[1]) : pair[1].test(src);
+    check('红线：' + rel + ' 不含 ' + pair[0], !hit);
   });
 });
 

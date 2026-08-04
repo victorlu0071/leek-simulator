@@ -7,6 +7,8 @@
  *   断言（只覆盖首屏推演与结构存在，交互断言明确标注未覆盖）。
  * 跳过：探测不到任何浏览器时打印原因与 "E2E-CHROME SKIP"，退出码 0
  *   （e2e 是增强验证，不因环境缺失变红；stub 层已覆盖逻辑正确性）。
+ * 降级：CDP 失败先换端口重试一次，仍失败走 dump-dom；降级跑完打印
+ *   "E2E-CHROME DEGRADED" 并以退出码 2 结束（与全绿 OK/0 可区分，CI 不算全绿）。
  * 成功末行 "E2E-CHROME OK" 退出码 0；断言失败退出码 1。
  *
  * 浏览器探测顺序（02-RESEARCH A.2 实测）：LEEKSIM_CHROME 环境变量覆盖 →
@@ -136,17 +138,36 @@ async function waitForPageTarget(port, timeoutMs) {
   throw new Error('轮询 /json 超时（' + timeoutMs + 'ms）');
 }
 
+var CDP_TIMEOUT_MS = 10000; // connect/send 统一超时（chrome 僵死时走降级而非挂起）
+
 function connectCDP(wsUrl) {
   return new Promise(function (resolve, reject) {
     var ws = new WebSocket(wsUrl);
+    var settled = false;
+    var timer = setTimeout(function () {
+      if (!settled) {
+        settled = true;
+        try { ws.close(); } catch (e) { /* 忽略 */ }
+        reject(new Error('CDP 连接超时（' + CDP_TIMEOUT_MS + 'ms）'));
+      }
+    }, CDP_TIMEOUT_MS);
     var nextId = 1;
     var pending = {};
     ws.addEventListener('open', function () {
+      if (settled) { return; }
+      settled = true;
+      clearTimeout(timer);
       resolve({
         send: function (method, params) {
           return new Promise(function (res, rej) {
             var id = nextId++;
-            pending[id] = { res: res, rej: rej };
+            var sendTimer = setTimeout(function () {
+              if (pending[id]) {
+                delete pending[id];
+                rej(new Error('CDP 应答超时（' + method + '，' + CDP_TIMEOUT_MS + 'ms）'));
+              }
+            }, CDP_TIMEOUT_MS);
+            pending[id] = { res: res, rej: rej, timer: sendTimer };
             ws.send(JSON.stringify({ id: id, method: method, params: params || {} }));
           });
         },
@@ -159,6 +180,7 @@ function connectCDP(wsUrl) {
       if (msg.id && pending[msg.id]) {
         var p = pending[msg.id];
         delete pending[msg.id];
+        clearTimeout(p.timer);
         if (msg.error) {
           p.rej(new Error('CDP ' + msg.error.message));
         } else {
@@ -166,7 +188,13 @@ function connectCDP(wsUrl) {
         }
       }
     });
-    ws.addEventListener('error', function () { reject(new Error('WebSocket 连接失败')); });
+    ws.addEventListener('error', function () {
+      if (!settled) {
+        settled = true;
+        clearTimeout(timer);
+        reject(new Error('WebSocket 连接失败'));
+      }
+    });
   });
 }
 
@@ -223,8 +251,8 @@ async function runCDP(exe) {
     check('e2e 交互：重推演后首步标题仍匹配「第 N 步｜…」（' + after.title + '）', /^第 \d+ 步｜/.test(after.title));
     check('e2e 交互：重推演后步数仍 >= 3（实际 ' + after.steps + '）', after.steps >= 3);
 
-    // ④ 重置：改乱 7 个 select → btn-reset click → 全回默认值
-    var resetValues = await evalJs(client, "(function(){var ids=" + JSON.stringify(SELECT_IDS) + ";ids.forEach(function(id){var s=document.getElementById(id);s.value=s.options[s.options.length-1].value;});document.getElementById('btn-reset').click();return ids.map(function(id){return document.getElementById(id).value;});})()");
+    // ④ 重置：把 7 个 select 改成非默认值（末位==默认则取首位，避免空转）→ btn-reset click → 全回默认值
+    var resetValues = await evalJs(client, "(function(){var ids=" + JSON.stringify(SELECT_IDS) + ";var defs=" + JSON.stringify(DEFAULT_VALUES) + ";ids.forEach(function(id,i){var s=document.getElementById(id);var last=s.options[s.options.length-1].value;s.value=(last===defs[i])?s.options[0].value:last;});document.getElementById('btn-reset').click();return ids.map(function(id){return document.getElementById(id).value;});})()");
     check('e2e 重置：7 个 select 全回默认值（' + resetValues.join(',') + '）',
       resetValues.join(',') === DEFAULT_VALUES.join(','));
 
@@ -291,15 +319,22 @@ async function main() {
   }
   console.log('浏览器：' + browser.exe + '（' + browser.via + '）');
 
+  var degraded = false; // dump-dom 降级：交互断言未覆盖，退出码须与全绿区分
   try {
     await runCDP(browser.exe);
   } catch (err) {
-    console.log('CDP 主路线失败：' + err.message + '，降级 dump-dom');
+    console.log('CDP 主路线失败：' + err.message + '，换端口重试一次');
     try {
-      await runDumpDom(browser.exe);
-    } catch (err2) {
-      console.log('FAIL  dump-dom 降级路线执行失败：' + err2.message);
-      failures.push('dump-dom 执行失败');
+      await runCDP(browser.exe); // freePort 存在 TOCTOU 窗口，重试一次再降级
+    } catch (errRetry) {
+      console.log('CDP 重试仍失败：' + errRetry.message + '，降级 dump-dom');
+      try {
+        await runDumpDom(browser.exe);
+        degraded = true;
+      } catch (err2) {
+        console.log('FAIL  dump-dom 降级路线执行失败：' + err2.message);
+        failures.push('dump-dom 执行失败');
+      }
     }
   }
 
@@ -307,6 +342,10 @@ async function main() {
   if (failures.length > 0) {
     console.log('E2E-CHROME FAILED (' + failures.length + ' 项断言失败)');
     process.exit(1);
+  }
+  if (degraded) {
+    console.log('E2E-CHROME DEGRADED (dump-dom 降级，交互断言未覆盖)');
+    process.exit(2); // 与全绿 OK/0 区分：CI 语义上不算全绿
   }
   console.log('E2E-CHROME OK');
   process.exit(0);
