@@ -80,7 +80,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 02-02: 结构化结果展示页
+- [x] 02-02: 结构化结果展示页
 
 ### Phase 3: 打磨与静态部署
 
@@ -109,5 +109,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. 行为金融规则引擎 | 3/3 | Complete    | 2026-08-04 |
-| 2. 输入表单与结果展示 | 2/2 | Complete   | 2026-08-04 |
+| 2. 输入表单与结果展示 | 2/2 | Complete    | 2026-08-04 |
 | 3. 打磨与静态部署 | 0/2 | Not started | - |

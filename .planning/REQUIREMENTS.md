@@ -9,10 +9,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### 输入 (INPUT)
 
-- [ ] **INPT-01**: 用户可选择大盘趋势方向（上涨 / 下跌 / 震荡）
-- [ ] **INPT-02**: 用户可选择行情形态（单边持续 vs 反复震荡）及持续时间
-- [ ] **INPT-03**: 用户可输入涨跌幅度的档位
-- [ ] **INPT-04**: 用户可输入补充因子（市场情绪、成交量、个人持仓盈亏状态等）
+- [x] **INPT-01**: 用户可选择大盘趋势方向（上涨 / 下跌 / 震荡）
+- [x] **INPT-02**: 用户可选择行情形态（单边持续 vs 反复震荡）及持续时间
+- [x] **INPT-03**: 用户可输入涨跌幅度的档位
+- [x] **INPT-04**: 用户可输入补充因子（市场情绪、成交量、个人持仓盈亏状态等）
 
 ### 模型 (MODEL)
 
@@ -28,8 +28,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### 界面 (UI)
 
-- [ ] **UI-01**: 表单式变量输入界面
-- [ ] **UI-02**: 结果展示页（剧本 + 反向建议 + 心理剖析）
+- [x] **UI-01**: 表单式变量输入界面
+- [x] **UI-02**: 结果展示页（剧本 + 反向建议 + 心理剖析）
 - [ ] **UI-03**: 纯静态站点，部署后打开即用
 
 ## v2 Requirements
@@ -64,18 +64,18 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| INPT-01 | Phase 2 | Pending |
-| INPT-02 | Phase 2 | Pending |
-| INPT-03 | Phase 2 | Pending |
-| INPT-04 | Phase 2 | Pending |
+| INPT-01 | Phase 2 | Complete |
+| INPT-02 | Phase 2 | Complete |
+| INPT-03 | Phase 2 | Complete |
+| INPT-04 | Phase 2 | Complete |
 | MODL-01 | Phase 1 | Complete |
 | MODL-02 | Phase 1 | Complete |
 | MODL-03 | Phase 1 | Complete |
 | OUTP-01 | Phase 1 | Complete |
 | OUTP-02 | Phase 1 | Complete |
 | OUTP-03 | Phase 1 | Complete |
-| UI-01 | Phase 2 | Pending |
-| UI-02 | Phase 2 | Pending |
+| UI-01 | Phase 2 | Complete |
+| UI-02 | Phase 2 | Complete |
 | UI-03 | Phase 3 | Pending |
 
 **Coverage:**
