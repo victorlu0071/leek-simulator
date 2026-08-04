@@ -12,16 +12,16 @@
 
 ### Validated
 
-(None yet — ship to validate)
+- 纯规则引擎的韭菜行为模型（5 偏差库：损失厌恶、处置效应、羊群效应、锚定效应、过度自信，32 条声明式规则）— Validated in Phase 1: 行为金融规则引擎
+- 输出韭菜行为剧本（3-5 步操作序列：初期反应 → 情绪演变 → 末期动作）— Validated in Phase 1
+- 输出反向操作建议（与剧本逐步 1:1 对应）— Validated in Phase 1
+- 行为金融心理机制剖析（按偏差聚合，附学术科普）— Validated in Phase 1
+- 每条输出可追溯到触发规则（ruleIds/biasIds）；纯前端运行零外部 API — Validated in Phase 1
 
 ### Active
 
-- [ ] 市场环境变量输入体系（大盘涨跌、下跌/震荡形态、幅度、其他因子，维度由行为金融模型推导设计）
-- [ ] 纯规则引擎的韭菜行为模型（损失厌恶、处置效应、羊群效应、锚定效应等，可解释、不依赖外部 API）
-- [ ] 输出韭菜行为剧本（散户在该情境下会怎么做）
-- [ ] 输出反向操作建议（与韭菜行为对应的理性操作）
-- [ ] 行为金融心理机制剖析（每个结果附带对应心理偏差科普）
-- [ ] 网页应用形态，纯前端静态站，打开即用
+- [ ] 市场环境变量输入体系（大盘涨跌、下跌/震荡形态、幅度、其他因子，维度由行为金融模型推导设计）— 数据模型已建（Phase 1），完整表单界面属 Phase 2
+- [ ] 网页应用形态，纯前端静态站，打开即用 — 最简演示页已通（Phase 1），部署打磨属 Phase 3
 
 ### Out of Scope
 
@@ -73,4 +73,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-08-04 after initialization*
+*Last updated: 2026-08-04 after Phase 1 completion*
