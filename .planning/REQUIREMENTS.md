@@ -18,7 +18,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **MODL-01**: 规则引擎内置行为金融偏差库（损失厌恶、处置效应、羊群效应、锚定效应、过度自信等）
 - [x] **MODL-02**: 每条推演结果可追溯到触发的规则和心理偏差依据
-- [ ] **MODL-03**: 模型纯前端运行，零外部 API 依赖
+- [x] **MODL-03**: 模型纯前端运行，零外部 API 依赖
 
 ### 输出 (OUTPUT)
 
@@ -70,7 +70,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | INPT-04 | Phase 2 | Pending |
 | MODL-01 | Phase 1 | Complete |
 | MODL-02 | Phase 1 | Complete |
-| MODL-03 | Phase 1 | Pending |
+| MODL-03 | Phase 1 | Complete |
 | OUTP-01 | Phase 1 | Complete |
 | OUTP-02 | Phase 1 | Complete |
 | OUTP-03 | Phase 1 | Complete |
