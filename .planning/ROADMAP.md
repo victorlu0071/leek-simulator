@@ -33,12 +33,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. 任意输出可追溯到触发它的规则条目
   5. 全部逻辑在浏览器本地运行，无任何外部 API 调用
 
-**Plans**: 1/3 plans executed
+**Plans**: 2/3 plans executed
 
 Plans:
 
 - [x] 01-01-PLAN.md
-- [ ] 01-02-PLAN.md
+- [x] 01-02-PLAN.md
 - [ ] 01-03-PLAN.md
 
 **Wave 1**
@@ -47,7 +47,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 01-02: 规则引擎与三类输出生成（剧本/反向建议/心理剖析）
+- [x] 01-02: 规则引擎与三类输出生成（剧本/反向建议/心理剖析）
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
@@ -100,6 +100,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. 行为金融规则引擎 | 1/3 | In Progress|  |
+| 1. 行为金融规则引擎 | 2/3 | In Progress|  |
 | 2. 输入表单与结果展示 | 0/2 | Not started | - |
 | 3. 打磨与静态部署 | 0/2 | Not started | - |

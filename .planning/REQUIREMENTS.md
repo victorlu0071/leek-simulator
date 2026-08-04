@@ -17,14 +17,14 @@ Requirements for initial release. Each maps to roadmap phases.
 ### 模型 (MODEL)
 
 - [x] **MODL-01**: 规则引擎内置行为金融偏差库（损失厌恶、处置效应、羊群效应、锚定效应、过度自信等）
-- [ ] **MODL-02**: 每条推演结果可追溯到触发的规则和心理偏差依据
+- [x] **MODL-02**: 每条推演结果可追溯到触发的规则和心理偏差依据
 - [ ] **MODL-03**: 模型纯前端运行，零外部 API 依赖
 
 ### 输出 (OUTPUT)
 
-- [ ] **OUTP-01**: 输出韭菜行为剧本——典型散户在该情境下的操作序列
-- [ ] **OUTP-02**: 输出与韭菜行为对应的反向操作建议
-- [ ] **OUTP-03**: 输出心理机制剖析（涉及哪些偏差、为什么）
+- [x] **OUTP-01**: 输出韭菜行为剧本——典型散户在该情境下的操作序列
+- [x] **OUTP-02**: 输出与韭菜行为对应的反向操作建议
+- [x] **OUTP-03**: 输出心理机制剖析（涉及哪些偏差、为什么）
 
 ### 界面 (UI)
 
@@ -69,11 +69,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | INPT-03 | Phase 2 | Pending |
 | INPT-04 | Phase 2 | Pending |
 | MODL-01 | Phase 1 | Complete |
-| MODL-02 | Phase 1 | Pending |
+| MODL-02 | Phase 1 | Complete |
 | MODL-03 | Phase 1 | Pending |
-| OUTP-01 | Phase 1 | Pending |
-| OUTP-02 | Phase 1 | Pending |
-| OUTP-03 | Phase 1 | Pending |
+| OUTP-01 | Phase 1 | Complete |
+| OUTP-02 | Phase 1 | Complete |
+| OUTP-03 | Phase 1 | Complete |
 | UI-01 | Phase 2 | Pending |
 | UI-02 | Phase 2 | Pending |
 | UI-03 | Phase 3 | Pending |
