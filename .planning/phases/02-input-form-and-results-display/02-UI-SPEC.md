@@ -49,13 +49,13 @@ created: 2026-08-04
 |-------|-------|-------|
 | `--space-xs` | 4px | 标签与控件间距、依据行与正文间距 |
 | `--space-sm` | 8px | 字段内部间距、卡片内行距 |
-| `--space-md` | 16px | 卡片内边距、字段之间间距、表单网格 gap |
-| `--space-lg` | 24px | 输入区/结果区容器内边距、卡片之间间距 |
+| `--space-md` | 16px | 卡片内边距、卡片之间间距、字段之间间距、表单网格 gap |
+| `--space-lg` | 24px | 输入区/结果区容器内边距 |
 | `--space-xl` | 32px | 输入区与结果区之间、结果三段之间 |
 | `--space-2xl` | 48px | 页头与输入区之间 |
 | `--space-3xl` | 64px | 页面底部留白 |
 
-Exceptions: 左侧色条宽 4px（装饰性元素，非间距）；select/按钮高度 40px（触控目标尺寸，非间距 token）。
+Exceptions: 左侧色条宽 4px（装饰性元素，非间距）；select/按钮高度 40px（触控目标尺寸，非间距 token）；C4 chip 垂直内边距 2px（紧凑徽章视觉平衡，非间距 token）。
 
 ---
 
@@ -67,7 +67,7 @@ Exceptions: 左侧色条宽 4px（装饰性元素，非间距）；select/按钮
 |------|-------|------|--------|-------------|------|
 | Display | `--text-display` | 24px | 700 | 1.3 | 页面标题 h1「韭菜动作仿真器」 |
 | Heading | `--text-heading` | 20px | 600 | 1.4 | 区块标题 h2（市场变量 / 韭菜剧本 / 反向操作建议 / 心理机制剖析） |
-| Body | `--text-body` | 16px | 400 | 1.7 | 正文：剧本 leek/reason、反向建议、剖析 science/role、tagline |
+| Body | `--text-body` | 16px | 400 | 1.7 | 正文：剧本 leek/reason、反向建议、剖析 science/role |
 | Card Title | `--text-card-title` | 16px | 600 | 1.4 | 剖析卡片偏差名（C6 唯一权威定义） |
 | Label | `--text-label` | 14px | 500 | 1.4 | 表单 label、步骤标题「第 N 步｜阶段标签」（步骤标题 weight 覆盖为 600，见下） |
 | Small | `--text-small` | 13px | 400 | 1.5 | 依据行「依据：R-XXX」、「见于第 N 步」、meta 行、偏差标签 chip |
@@ -289,11 +289,11 @@ DOM 顺序（`index.html`）：页头 header → 输入区 section → 结果区
 
 ## Checker Sign-Off
 
-- [ ] Dimension 1 Copywriting: PASS
-- [ ] Dimension 2 Visuals: PASS
-- [ ] Dimension 3 Color: PASS
-- [ ] Dimension 4 Typography: PASS
-- [ ] Dimension 5 Spacing: PASS
-- [ ] Dimension 6 Registry Safety: PASS
+- [x] Dimension 1 Copywriting: PASS
+- [x] Dimension 2 Visuals: PASS
+- [x] Dimension 3 Color: PASS
+- [x] Dimension 4 Typography: PASS
+- [x] Dimension 5 Spacing: PASS
+- [x] Dimension 6 Registry Safety: PASS
 
-**Approval:** pending
+**Approval:** approved (2026-08-04, 三轮复审后通过)
