@@ -30,7 +30,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **UI-01**: 表单式变量输入界面
 - [x] **UI-02**: 结果展示页（剧本 + 反向建议 + 心理剖析）
-- [ ] **UI-03**: 纯静态站点，部署后打开即用
+- [x] **UI-03**: 纯静态站点，部署后打开即用
 
 ## v2 Requirements
 
@@ -76,7 +76,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | OUTP-03 | Phase 1 | Complete |
 | UI-01 | Phase 2 | Complete |
 | UI-02 | Phase 2 | Complete |
-| UI-03 | Phase 3 | Pending |
+| UI-03 | Phase 3 | Complete |
 
 **Coverage:**
 

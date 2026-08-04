@@ -4,17 +4,17 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 3
 current_phase_name: 打磨与静态部署
-status: in_progress
-stopped_at: Phase 3 plan 03-01 complete (体验打磨与边界收口，五件测试全绿)，ready to execute 03-02
-last_updated: "2026-08-04T14:57:27.000Z"
+status: verifying
+stopped_at: Phase 3 executed (03-01 + 03-02 deployed live, online e2e 11/11)，pending code review + verifier
+last_updated: "2026-08-04T16:20:00.000Z"
 last_activity: 2026-08-04
-last_activity_desc: Phase 03 plan 01 complete — 体验打磨与边界情况处理（回写/2430 遍历/UI-SPEC D1-D8）
+last_activity_desc: Phase 03 plan 02 complete — GitHub Pages 部署上线 https://victorlu0071.github.io/leek-simulator/
 progress:
   total_phases: 3
   completed_phases: 2
   total_plans: 7
-  completed_plans: 6
-  percent: 86
+  completed_plans: 7
+  percent: 100
 ---
 
 # Project State
@@ -24,16 +24,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-08-04)
 
 **Core value:** 用行为金融学的严谨模型推演韭菜会怎么做，让用户看到剧本后能反向操作
-**Current focus:** Phase 3 — 打磨与静态部署
+**Current focus:** Phase 3 — 打磨与静态部署（已上线，待 verify）
 
 ## Current Position
 
 Phase: 3 — 打磨与静态部署
-Plan: 03-01 complete，03-02 not started
-Status: In progress
-Last activity: 2026-08-04 — Phase 03 plan 01 complete（回写 + 2430 遍历 + D1-D8 落地，五件测试全绿）
+Plan: 03-01 + 03-02 complete（2/2）
+Status: Verifying（code review + verifier 待跑）
+Last activity: 2026-08-04 — 03-02 GitHub Pages 上线 https://victorlu0071.github.io/leek-simulator/，线上 e2e 11/11
 
-Progress: [█████████░] 86%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -89,7 +89,7 @@ None yet.
 
 | Category | Item | Status | Deferred At |
 |----------|------|--------|-------------|
-| security | AR-2-01 点击劫持/安全头（延续 Phase 1 AR-1-01）— 页面侧 frame-busting/CSP/referrer 已由 03-01 落地，残余风险转 03-02 的 03-SECURITY.md 收口 | open | Phase 2 secure-phase |
+| security | AR-2-01 点击劫持/安全头（延续 Phase 1 AR-1-01）— frame-busting/CSP/referrer 已落地，03-SECURITY.md 收口（残余风险逐条 accepted，threats_open=0） | resolved by 03-02（03-SECURITY.md，AR-2-01 关闭） | Phase 2 secure-phase |
 | engine | flat+trending 引擎折叠不回写 select（02-RESEARCH 3.3 记录在案） | resolved by 03-01（syncSelects 静默回写） | Phase 2 plan |
 | code | I-06 form.js catch 分支容器 null 守卫；I-08 smoke-ui 死变量 | resolved by 03-01 | Phase 2 code review |
 | a11y | I-07 out-meta 动态更新无 aria-live | resolved by 03-01（aria-live="polite"） | Phase 2 code review + UI review |
@@ -98,6 +98,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-08-04T14:57:27.000Z
-Stopped at: Phase 3 plan 03-01 complete (体验打磨与边界收口，五件测试全绿)，ready to execute 03-02
+Last session: 2026-08-04T16:20:00.000Z
+Stopped at: Phase 3 executed (deployed live + online e2e 11/11)，pending code review + verifier
 Resume file: None

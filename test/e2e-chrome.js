@@ -1,6 +1,8 @@
 /* LeekSim e2e 测试：无头 Chrome/Edge 真实浏览器验证（零 npm 依赖）
  *
  * 用法：node test/e2e-chrome.js
+ * 目标 URL：默认本地 file:// index.html；LEEKSIM_URL 环境变量可指向任意 URL
+ *   （如线上部署地址 https://<owner>.github.io/<repo>/）跑同款断言。
  * 主路线（CDP）：spawn headless chrome → 轮询 /json 取 webSocketDebuggerUrl →
  *   node 全局 WebSocket 连接 → Runtime.evaluate 执行交互/重置/结构断言。
  * 降级路线（dump-dom）：CDP 不可用但浏览器存在时，--dump-dom 转储 DOM 做 grep
@@ -27,7 +29,8 @@ var net = require('net');
 var path = require('path');
 var childProcess = require('child_process');
 
-var INDEX_URL = 'file:///' + path.resolve(__dirname, '..', 'index.html').replace(/\\/g, '/');
+var INDEX_URL = process.env.LEEKSIM_URL ||
+  ('file:///' + path.resolve(__dirname, '..', 'index.html').replace(/\\/g, '/'));
 var DEFAULT_VALUES = ['up', 'trending', 'mid', 'mid', 'neutral', 'flat', 'none'];
 var SELECT_IDS = ['sel-trend', 'sel-pattern', 'sel-duration', 'sel-magnitude', 'sel-sentiment', 'sel-volume', 'sel-position'];
 
