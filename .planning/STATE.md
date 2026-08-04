@@ -2,12 +2,12 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-current_phase: 03
-status: verifying
+current_phase: 0
+status: Awaiting next milestone
 stopped_at: Phase 3 executed (deployed live + online e2e 11/11)，pending code review + verifier
-last_updated: "2026-08-04T16:18:16.970Z"
+last_updated: "2026-08-04T16:53:16.062Z"
 last_activity: 2026-08-04
-last_activity_desc: Phase 03 complete
+last_activity_desc: Milestone v1.0 completed and archived
 progress:
   total_phases: 3
   completed_phases: 3
@@ -28,12 +28,10 @@ See: .planning/PROJECT.md (updated 2026-08-04)
 
 ## Current Position
 
-Phase: 03
-Plan: Not started
-Status: Verifying（code review + verifier 待跑）
-Last activity: 2026-08-04 — Phase 03 complete
-
-Progress: [██████████] 100%
+Phase: Milestone v1.0 complete
+Plan: —
+Status: Awaiting next milestone
+Last activity: 2026-08-04 — Milestone v1.0 completed and archived
 
 ## Performance Metrics
 
@@ -102,3 +100,7 @@ None yet.
 Last session: 2026-08-04T16:20:00.000Z
 Stopped at: Phase 3 executed (deployed live + online e2e 11/11)，pending code review + verifier
 Resume file: None
+
+## Operator Next Steps
+
+- Start the next milestone with /gsd-new-milestone
