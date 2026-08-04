@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>韭菜动作仿真器</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/form.css">
+  <link rel="stylesheet" href="css/results.css">
 </head>
 <body>
   <main class="container">
@@ -13,88 +15,34 @@
       <p class="tagline">基于行为金融学的规则推演：给定市场变量，推演典型散户行为剧本与反向操作参考。本页输出为行为模式推演，不构成投资建议。</p>
     </header>
 
-    <section class="form-section" aria-label="市场变量输入">
-      <div class="field">
-        <label for="sel-trend">大盘趋势</label>
-        <select id="sel-trend">
-          <option value="up" selected>上涨</option>
-          <option value="down">下跌</option>
-          <option value="flat">震荡</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="sel-pattern">行情形态</label>
-        <select id="sel-pattern">
-          <option value="trending" selected>单边持续</option>
-          <option value="ranging">反复震荡</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="sel-duration">持续时间</label>
-        <select id="sel-duration">
-          <option value="short">数周</option>
-          <option value="mid" selected>数月</option>
-          <option value="long">一年以上</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="sel-magnitude">涨跌幅度</label>
-        <select id="sel-magnitude">
-          <option value="small">小幅（约 5% 以内）</option>
-          <option value="mid" selected>中幅（约 10%-25%）</option>
-          <option value="large">大幅（约 30% 以上）</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="sel-sentiment">市场情绪</label>
-        <select id="sel-sentiment">
-          <option value="euphoric">亢奋</option>
-          <option value="neutral" selected>中性</option>
-          <option value="fearful">恐慌</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="sel-volume">成交量</label>
-        <select id="sel-volume">
-          <option value="expanding">放量</option>
-          <option value="flat" selected>平量</option>
-          <option value="shrinking">缩量</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="sel-position">个人持仓状态</label>
-        <select id="sel-position">
-          <option value="profit">浮盈</option>
-          <option value="breakeven">盈亏平衡</option>
-          <option value="loss">浮亏</option>
-          <option value="deep_loss">深度浮亏</option>
-          <option value="none" selected>空仓</option>
-        </select>
-      </div>
-      <div class="field">
-        <button id="btn-run" type="button">推演</button>
-      </div>
+    <section class="form-section" aria-label="市场变量">
+      <h2>市场变量</h2>
+      <div id="form-root"></div>
     </section>
 
-    <section class="result-section" aria-label="韭菜行为剧本">
-      <h2>韭菜行为剧本</h2>
-      <div id="out-scenario"></div>
+    <section class="result-section" aria-label="韭菜剧本">
+      <h2>韭菜剧本</h2>
+      <div id="out-scenario" aria-live="polite"></div>
+    </section>
+
+    <section class="result-section" aria-label="反向操作建议">
+      <h2>反向操作建议</h2>
+      <div id="out-counter" aria-live="polite"></div>
     </section>
 
     <section class="result-section" aria-label="心理机制剖析">
       <h2>心理机制剖析</h2>
-      <div id="out-analysis"></div>
+      <div id="out-analysis" aria-live="polite"></div>
     </section>
 
-    <section class="result-section" aria-label="推演元信息">
-      <div id="out-meta" class="meta-line"></div>
-    </section>
+    <div id="out-meta" class="meta-line"></div>
   </main>
 
   <script src="src/data/model.js"></script>
   <script src="src/data/biases.js"></script>
   <script src="src/data/rules.js"></script>
   <script src="src/engine/evaluator.js"></script>
-  <script src="src/ui/demo.js"></script>
+  <script src="src/ui/results.js"></script>
+  <script src="src/ui/form.js"></script>
 </body>
 </html>

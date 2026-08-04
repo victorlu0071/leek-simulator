@@ -1,0 +1,101 @@
+/* LeekSim 基础样式：design tokens（值逐字取自 02-UI-SPEC）+ reset + 排版基线 + 布局
+ *
+ * 约束：零外部字体（系统字体栈，file:// 约束兼隐私）；移动优先单列；
+ * ≥752px 限宽 720px 居中（720 + 2×16 padding = 752 断点）。
+ */
+
+:root {
+  /* Color（浅色主题：中性灰底 + 深绿单一强调色，三段左侧色条色相区分） */
+  --color-bg: #F5F5F3;
+  --color-surface: #FFFFFF;
+  --color-border: #E0E2DF;
+  --color-text: #1F2421;
+  --color-text-secondary: #4B5450;
+  --color-text-muted: #6B7370;
+  --color-accent: #1A6B3A;
+  --color-accent-hover: #14522D;
+  --color-accent-soft: #E8F1EB;
+  --color-bar-scenario: #B44A2F;
+  --color-bar-counter: #1A6B3A;
+  --color-bar-analysis: #8A918D;
+  --color-destructive: #B3261E;
+
+  /* Typography 字号刻度（weight/line-height 见各组件规则） */
+  --text-display: 24px;
+  --text-heading: 20px;
+  --text-body: 16px;
+  --text-card-title: 16px;
+  --text-label: 14px;
+  --text-small: 13px;
+
+  /* Spacing 刻度（均为 4 的倍数） */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  font-size: var(--text-body);
+  line-height: 1.7;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1 {
+  font-size: var(--text-display);
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 var(--space-sm);
+}
+
+h2 {
+  font-size: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 var(--space-md);
+}
+
+p {
+  margin: 0;
+}
+
+/* C1 页头 */
+header {
+  margin-bottom: var(--space-2xl);
+}
+
+.tagline {
+  font-size: var(--text-label);
+  color: var(--color-text-secondary);
+}
+
+/* 移动优先：单列，左右 padding 16px；≥752px 限宽 720px 居中 */
+.container {
+  padding: var(--space-lg) var(--space-md) var(--space-3xl);
+}
+
+@media (min-width: 752px) {
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+}
+
+/* 焦点可见硬性条款：所有可交互控件 2px accent outline + 2px offset */
+select:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

@@ -1,0 +1,135 @@
+/* LeekSim 结果区样式：C4 剧本卡 / C5 建议条目 / C6 剖析卡 / C7 meta / 错误条
+ * 卡片公共规格：surface 底 + 1px border + 6px 圆角 + 16px padding + 4px 左色条。
+ * 三段色条：剧本赭红（会怎么错）、建议深绿（该怎么对）、剖析中性灰（为什么）。
+ */
+
+.result-section {
+  margin-bottom: var(--space-xl);
+}
+
+/* 卡片公共规格 */
+.scenario-step,
+.counter-item,
+.bias-card,
+.error-bar {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.scenario-step {
+  border-left: 4px solid var(--color-bar-scenario);
+}
+
+/* C5 条目：极浅绿底色，与剧本段白底拉开层次 */
+.counter-item {
+  background: var(--color-accent-soft);
+  border-left: 4px solid var(--color-bar-counter);
+}
+
+.bias-card {
+  border-left: 4px solid var(--color-bar-analysis);
+}
+
+/* 卡片内行距 8px */
+.scenario-step > * + *,
+.counter-item > * + *,
+.bias-card > * + * {
+  margin-top: var(--space-sm);
+}
+
+/* C4 步骤标题：--text-label 14px，weight 600 覆盖（Typography 覆盖清单） */
+.step-title {
+  font-size: var(--text-label);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+/* C4 偏差标签 chip：accent-soft 底 accent 字、13px、圆角 999px、chip 间距 4px */
+.bias-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.bias-chip {
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* C4 剧本正文 16px / 1.7 */
+.step-leek {
+  font-size: var(--text-body);
+  line-height: 1.7;
+}
+
+/* C4 推演说明：14px 次要色 */
+.step-reason {
+  font-size: var(--text-label);
+  color: var(--color-text-secondary);
+}
+
+/* C4 依据行：13px muted，恒可见（可解释性核心卖点） */
+.trace-line {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+
+/* C5 关联标注：13px muted */
+.counter-ref {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+
+/* C5 建议正文：16px / 1.7 */
+.counter-text {
+  font-size: var(--text-body);
+  line-height: 1.7;
+}
+
+/* C6 偏差名：--text-card-title 16px / 600 / 1.4 */
+.bias-name {
+  font-size: var(--text-card-title);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.bias-science {
+  font-size: var(--text-body);
+  line-height: 1.7;
+}
+
+.bias-role {
+  font-size: var(--text-body);
+  line-height: 1.7;
+}
+
+/* C6 双向关联行：13px muted */
+.bias-steps {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+
+/* 空态占位文案：13px muted */
+.empty-line {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+
+/* 错误条：destructive 色本阶段唯一使用处（4px 左色条） */
+.error-bar {
+  border-left: 4px solid var(--color-destructive);
+}
+
+/* C7 meta 行：13px muted，位于结果区末尾 */
+.meta-line {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
