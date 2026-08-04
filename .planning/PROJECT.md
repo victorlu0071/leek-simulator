@@ -19,10 +19,11 @@
 - 每条输出可追溯到触发规则（ruleIds/biasIds）；纯前端运行零外部 API — Validated in Phase 1
 - 市场环境变量输入体系（7 个原生 select 数据驱动表单，即时推演+重置，默认值首屏自动推演）— Validated in Phase 2: 输入表单与结果展示
 - 结果展示界面（剧本→反向建议→心理剖析线性三段，依据行恒可见，剖析带"见于第 N 步"回溯）— Validated in Phase 2
+- 网页应用形态，纯静态站打开即用——GitHub Pages 上线（https://victorlu0071.github.io/leek-simulator/），线上 e2e 11/11 实证；2430 种输入组合兜底全过 — Validated in Phase 3: 打磨与静态部署
 
 ### Active
 
-- [ ] 网页应用形态，纯前端静态站，打开即用 — 完整表单与结果界面已通（Phase 2，含真实 Chrome e2e 实证），部署与视觉打磨属 Phase 3
+（v1.0 需求全部 Validated，无 Active 项；v2 候选见 REQUIREMENTS.md）
 
 ### Out of Scope
 
@@ -59,6 +60,9 @@
 | 规则合并语义：显式 priority + 无 slot modifier 并入 mid 步骤 | 避免隐式截断，scenario 恒在 3-5 步 | ✓ Phase 1 |
 | 单页分区 + 原生 select 数据驱动表单 + 即时推演 | 零依赖约束下最简单可靠的交互；UI-SPEC 契约化（D1-D16） | ✓ Phase 2 |
 | 三层测试：node 冒烟 + 手写 DOM stub 冒烟 + 无头 Chrome CDP e2e | 零 npm 依赖下兼顾速度、覆盖率与真实浏览器实证 | ✓ Phase 2 |
+| flat+trending 折叠回写 select（所见即所得） | 用户看到的输入即引擎实际生效输入，消除静默割裂 | ✓ Phase 3 |
+| GitHub Pages 部署：root serve + .nojekyll，WebBridge 驱动用户浏览器 | 零构建 push 即更新；凭据全程留在用户浏览器/凭据管理器，agent 零接触 | ✓ Phase 3 |
+| 安全兜底：frame-busting + meta CSP + Referrer-Policy（Pages 无自定义响应头） | 平台不可配项逐条 accepted，threats_open 全程为 0 | ✓ Phase 3 |
 
 ## Evolution
 
@@ -78,4 +82,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-08-04 after Phase 2 completion*
+*Last updated: 2026-08-04 after Phase 3 completion (v1.0 全部需求 Validated)*
