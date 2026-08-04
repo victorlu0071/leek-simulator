@@ -1,7 +1,7 @@
 ---
 phase: 2
 slug: input-form-and-results-display
-status: draft
+status: ready
 shadcn_initialized: false
 preset: none
 created: 2026-08-04
@@ -68,8 +68,16 @@ Exceptions: 左侧色条宽 4px（装饰性元素，非间距）；select/按钮
 | Display | `--text-display` | 24px | 700 | 1.3 | 页面标题 h1「韭菜动作仿真器」 |
 | Heading | `--text-heading` | 20px | 600 | 1.4 | 区块标题 h2（市场变量 / 韭菜剧本 / 反向操作建议 / 心理机制剖析） |
 | Body | `--text-body` | 16px | 400 | 1.7 | 正文：剧本 leek/reason、反向建议、剖析 science/role、tagline |
-| Label | `--text-label` | 14px | 500 | 1.4 | 表单 label、步骤标题「第 N 步｜阶段标签」、剖析卡片偏差名（偏差名 weight 600） |
+| Card Title | `--text-card-title` | 16px | 600 | 1.4 | 剖析卡片偏差名（C6 唯一权威定义） |
+| Label | `--text-label` | 14px | 500 | 1.4 | 表单 label、步骤标题「第 N 步｜阶段标签」（步骤标题 weight 覆盖为 600，见下） |
 | Small | `--text-small` | 13px | 400 | 1.5 | 依据行「依据：R-XXX」、「见于第 N 步」、meta 行、偏差标签 chip |
+
+Weight overrides（对 token 默认 weight 的显式覆盖清单，除此表外不得另有覆盖）：
+
+| 元素 | 基于 Token | 覆盖后 Weight |
+|------|-----------|---------------|
+| 步骤标题「第 N 步｜阶段标签」（C4） | `--text-label`（14px / 500） | 600 |
+| 主按钮「重新推演」文字（C3） | `--text-body`（16px / 400） | 600 |
 
 正文密度定案：16px / 1.7（02-CONTEXT 锁定区间 15-16px 取上档，长文阅读友好）。
 
@@ -82,7 +90,7 @@ Exceptions: 左侧色条宽 4px（装饰性元素，非间距）；select/按钮
 | Role | Token | Value | Usage |
 |------|-------|-------|-------|
 | Dominant (60%) | `--color-bg` | `#F5F5F3` | 页面背景 |
-| Secondary (30%) | `--color-surface` | `#FFFFFF` | 输入区面板、剧本步骤卡片、建议条目、剖析卡片 |
+| Secondary (30%) | `--color-surface` | `#FFFFFF` | 输入区面板、剧本步骤卡片、剖析卡片 |
 | — | `--color-border` | `#E0E2DF` | 卡片/面板 1px 描边、select 默认描边 |
 | — | `--color-text` | `#1F2421` | 正文与标题（on `#FFFFFF` 对比度 ≈ 15.4:1） |
 | — | `--color-text-secondary` | `#4B5450` | tagline、label、次要说明（on `#FFFFFF` ≈ 7.9:1） |
@@ -93,7 +101,7 @@ Exceptions: 左侧色条宽 4px（装饰性元素，非间距）；select/按钮
 | — | `--color-bar-scenario` | `#B44A2F` | 韭菜剧本段步骤卡片左侧色条（赭红——"会怎么错"警示） |
 | — | `--color-bar-counter` | `#1A6B3A` | 反向操作建议段条目左侧色条（深绿——"该怎么对"，与 accent 同色系） |
 | — | `--color-bar-analysis` | `#8A918D` | 心理机制剖析段卡片左侧色条（中性灰——"为什么"冷静层） |
-| Destructive | `--color-destructive` | `#B3261E` | 本阶段无破坏性操作；仅作语义保留，不得用于「重置」按钮（重置为可逆操作，走次按钮样式） |
+| Destructive | `--color-destructive` | `#B3261E` | 本阶段唯一使用处：`evaluate` 异常时错误条的 4px 左色条（见「空态与防御性渲染规则」）；不得用于「重置」按钮（重置为可逆操作，走次按钮样式） |
 
 Accent reserved for: ① 主按钮「重新推演」底色；② 所有可交互控件 `:focus-visible` 焦点框；③ 反向建议段色条与条目底色（`--color-accent-soft`）；④ 偏差标签 chip 底色。除此之外的任何元素不得使用 accent 系颜色。
 
@@ -149,7 +157,7 @@ DOM 顺序（`index.html`）：页头 header → 输入区 section → 结果区
 | 子元素 | 结构与文案 |
 |--------|-----------|
 | 容器 | `--color-surface` 底，1px `--color-border` 描边，左色条 4px `--color-bar-scenario`，圆角 6px，padding 16px，卡片间距 16px |
-| 步骤标题 | 「第 {step.step} 步｜{step.stageLabel}」，14px / 600 / `--color-text` |
+| 步骤标题 | 「第 {step.step} 步｜{step.stageLabel}」，`--text-label` 14px + weight 600 覆盖（见 Typography 覆盖清单）/ `--color-text` |
 | 偏差标签 chip | 每个 `step.biasIds` 映射偏差中文名（biasId→name 映射源：`LeekSim.data.biases`），渲染为 inline chip：`--color-accent-soft` 底、`--color-accent` 字、13px、padding `2px 8px`、圆角 999px、chip 间距 4px；`biasIds` 为空（兜底步骤）时不渲染 chip 行 |
 | 剧本正文 | `{step.leek}`，16px / 1.7 |
 | 推演说明 | `{step.reason}`，14px / `--color-text-secondary` |
@@ -172,7 +180,7 @@ DOM 顺序（`index.html`）：页头 header → 输入区 section → 结果区
 | 子元素 | 结构与文案 |
 |--------|-----------|
 | 容器 | 同卡片规格，左色条 4px `--color-bar-analysis` |
-| 偏差名 | `{bias.name}`，16px / 600 |
+| 偏差名 | `{bias.name}`，`--text-card-title`（16px / 600 / 1.4，唯一权威定义见 Typography 表） |
 | 科普 | `{bias.science}`，16px / 1.7，默认全显不折叠（2-3 句短文） |
 | 剧中角色 | 「本剧本中的作用：{bias.role}」；`role` 为空字符串时显示「本剧本中的作用：（本情景下无特定角色说明）」（防御性文案，沿用 demo.js 定案） |
 | 双向关联行 | 「见于第 {bias.relatedSteps.join('、')} 步」，13px / `--color-text-muted`；`relatedSteps` 为空则不渲染该行 |
