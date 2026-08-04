@@ -64,7 +64,11 @@
   }
 
   function normalize(input) {
-    var model = LeekSim.data.model;
+    // 显式守卫（对齐 evaluate 对 rules/biases 的防御策略）：缺 model 时归一化无合法输出，直接抛出可读错误
+    var model = LeekSim.data && LeekSim.data.model;
+    if (!model) {
+      throw new Error('LeekSim.data.model 未加载：请先引入 src/data/model.js');
+    }
     var ENUMS = model.ENUMS;
     input = input || {};
     var factors = input.factors || {};
