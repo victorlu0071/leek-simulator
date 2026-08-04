@@ -70,7 +70,7 @@ src/ui/results.js  ── 纯渲染：输入 engine report 对象 + 容器引用
 
 ### 2.4 CSS 架构
 
-- **base.css**：`:root` 声明全部 design tokens——`--color-*`（12 个，含三段色条 `--color-bar-*`）、`--text-*`（6 档字号刻度）、`--space-*`（7 档间距刻度），值逐字取自 UI-SPEC 表；再加 reset（`body { margin: 0 }`）、字体栈、`.container` 布局、排版基线。
+- **base.css**：`:root` 声明全部 design tokens——`--color-*`（13 个，含三段色条 `--color-bar-*` 与 destructive）、`--text-*`（6 档字号刻度）、`--space-*`（7 档间距刻度），值逐字取自 UI-SPEC 表；再加 reset（`body { margin: 0 }`）、字体栈、`.container` 布局、排版基线。
 - **form.css**：`.field` 网格（<560px 单列；≥560px `grid-template-columns: 1fr 1fr`，position 字段跨两列 `grid-column: 1 / -1`）、select 40px 高/16px 字号（防 iOS 缩放）、hover/focus-visible 态、C3 按钮行（主/次按钮样式）。
 - **results.css**：C4/C5/C6 卡片公共规格（surface 底 + 1px border + 4px 左色条 + 6px 圆角 + 16px padding）+ 三段各自色条色（可用公共类 `.card` + 修饰类或直接三个区块类，都是手写 CSS 常规做法）、chip 样式（999px 圆角）、muted 小字行、错误条。
 - **720px 居中实现模式**（移动优先）：

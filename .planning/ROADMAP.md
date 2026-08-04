@@ -70,8 +70,12 @@ Plans:
 **Plans**: TBD
 
 Plans:
+**Wave 1**
 
 - [ ] 02-01: 变量输入表单（趋势/形态/幅度/补充因子）
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
 - [ ] 02-02: 结构化结果展示页
 
 ### Phase 3: 打磨与静态部署
