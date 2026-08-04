@@ -97,8 +97,12 @@ Plans:
 **Plans**: TBD
 
 Plans:
+**Wave 1**
 
 - [ ] 03-01: 体验打磨与边界情况处理
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
 - [ ] 03-02: 静态部署上线
 
 ## Progress
