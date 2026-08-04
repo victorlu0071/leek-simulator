@@ -32,7 +32,8 @@
 - 文案为严肃推演风格，保留"韭菜"梗但不用段子腔 —— PROJECT.md 硬核行为金融调性
 
 ### 技术栈与演示页
-- 纯 vanilla HTML + ES Modules，无构建工具，双击 index.html 即可运行 —— 零依赖、最契合纯静态部署目标
+- 纯 vanilla HTML + 经典 script 标签多文件加载（无构建工具），双击 index.html 即可运行 —— 零依赖、最契合纯静态部署目标
+- **修正（2026-08-04，plan 前研究发现）**：file:// 协议禁止加载 ES Modules（CORS），与"双击即运行"硬冲突。用户决策：改用经典 script 标签加载多个 JS 文件，模块间通过全局命名空间（如 `window.LeekSim`）通信，不使用 import/export —— 分层与双击即运行兼得
 - 代码组织为 src/data（偏差库、规则库）+ src/engine（求值器）+ index.html（演示页）—— 引擎与 UI 分层，Phase 2 直接复用引擎
 - 演示页用最简下拉表单（原生 select）输入变量 —— Phase 2 才做完整表单
 - 样式为少量手写 CSS，先保证可读 —— 打磨属于 Phase 3
