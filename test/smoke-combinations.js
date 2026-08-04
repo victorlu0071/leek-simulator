@@ -62,7 +62,7 @@ function checkCombo(input) {
     for (var f = 0; f < fields.length; f++) {
       var v = step[fields[f]];
       if (typeof v !== 'string' || v.length === 0) {
-        fail(input, '第 ' + (i + 1) + ' 步 ' + fields[f] + ' 非非空字符串');
+        fail(input, '第 ' + (i + 1) + ' 步 ' + fields[f] + ' 为空或非字符串');
         return;
       }
     }
