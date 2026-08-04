@@ -1,0 +1,76 @@
+---
+gsd_state_version: '1.0'
+status: planning
+progress:
+  total_phases: 3
+  completed_phases: 0
+  total_plans: 7
+  completed_plans: 0
+  percent: 0
+---
+
+# Project State
+
+## Project Reference
+
+See: .planning/PROJECT.md (updated 2026-08-04)
+
+**Core value:** 用行为金融学的严谨模型推演韭菜会怎么做，让用户看到剧本后能反向操作
+**Current focus:** Phase 1: 行为金融规则引擎
+
+## Current Position
+
+Phase: 1 of 3 (行为金融规则引擎)
+Plan: 0 of 3 in current phase
+Status: Ready to plan
+Last activity: 2026-08-04 — Project initialized (PROJECT.md, config.json, REQUIREMENTS.md, ROADMAP.md)
+
+Progress: [░░░░░░░░░░] 0%
+
+## Performance Metrics
+
+**Velocity:**
+- Total plans completed: 0
+- Average duration: -
+- Total execution time: 0 hours
+
+**By Phase:**
+
+| Phase | Plans | Total | Avg/Plan |
+|-------|-------|-------|----------|
+| - | - | - | - |
+
+**Recent Trend:**
+- Last 5 plans: -
+- Trend: Stable
+
+*Updated after each plan completion*
+
+## Accumulated Context
+
+### Decisions
+
+Decisions are logged in PROJECT.md Key Decisions table.
+Recent decisions affecting current work:
+
+- Init: 硬核行为金融调性；通用股票市场抽象；纯规则引擎（无 LLM）；纯前端静态站；输出含反向操作建议
+
+### Pending Todos
+
+None yet.
+
+### Blockers/Concerns
+
+- GSD 子代理未安装（缺 gsd-planner/executor 等 33 个）——plan/execute 阶段的子代理调用将失败，需 `npx @opengsd/gsd-core@latest --global` 安装或由内联方式推进
+
+## Deferred Items
+
+| Category | Item | Status | Deferred At |
+|----------|------|--------|-------------|
+| *(none)* | | | |
+
+## Session Continuity
+
+Last session: 2026-08-04
+Stopped at: Project initialization complete
+Resume file: None
