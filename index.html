@@ -2,8 +2,13 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+  <script>if (self !== top) { top.location = self.location.href; }</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>韭菜动作仿真器</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231A6B3A'/%3E%3Cpath d='M7 9l6 6 4-3 8 8' fill='none' stroke='%23FFFFFF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19 22h6v-6' fill='none' stroke='%23FFFFFF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="description" content="输入市场变量，推演典型散户行为剧本、反向操作参考与心理机制剖析。行为金融科普工具，不构成投资建议。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <meta name="referrer" content="same-origin">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/form.css">
   <link rel="stylesheet" href="css/results.css">
@@ -35,7 +40,8 @@
       <div id="out-analysis" aria-live="polite"></div>
     </section>
 
-    <div id="out-meta" class="meta-line"></div>
+    <div id="out-meta" class="meta-line" aria-live="polite"></div>
+    <footer class="site-footer"><p class="footer-disclaimer">仅供行为金融科普，不构成投资建议</p></footer>
   </main>
 
   <script src="src/data/model.js"></script>

@@ -11,6 +11,7 @@
  * 默认值约定：统一走 select.value = field.def 赋值，不给 option 设选中属性。
  * 事件契约：任一 select change → run()（即时推演）；「重新推演」click → run()；
  * 「重置为默认值」click → reset() + run()；boot 末尾自动 run() 一次（首屏自动推演）。
+ * 回写契约：推演后用 evaluate 返回的规范化 input 同步 select.value（静默，不触发 change、无视觉反馈，D6）。
  *
  * 渲染依赖序：本文件须在 src/ui/results.js 之后加载（run 调用其渲染函数，顺序即契约）。
  */
@@ -108,6 +109,21 @@
     }
   }
 
+  // 回写（D6 静默纪律）：把 evaluate 返回的规范化 input 同步回 7 个 select，
+  // 使「所见即所得」——引擎 normalize 折叠（如 flat+trending → flat+ranging）时
+  // 表单显示实际生效值。程序化 value 赋值不触发 change（浏览器与 stub 语义一致），
+  // 禁止手动派发 change 事件，禁止任何动画/高亮/提示（03-UI-SPEC D6）。
+  // 取值规则：前 4 键在 input 顶层，后 3 键在 input.factors 内（normalize 七键恒存在）。
+  function syncSelects(input) {
+    for (var i = 0; i < FIELDS.length; i++) {
+      var v = input[FIELDS[i].key] !== undefined ? input[FIELDS[i].key] : input.factors[FIELDS[i].key];
+      var node = document.getElementById(FIELDS[i].id);
+      if (node) {
+        node.value = v;
+      }
+    }
+  }
+
   function getContainers() {
     return {
       scenario: document.getElementById('out-scenario'),
@@ -117,18 +133,23 @@
     };
   }
 
-  // 编排：evaluate → renderReport；异常时清空结果区渲染错误条（唯一 destructive 分支）
+  // 编排：evaluate → 回写 select → renderReport；异常时清空结果区渲染错误条（唯一 destructive 分支）
   function run() {
     var containers = getContainers();
     var results = LeekSim.ui.results;
     try {
-      results.renderReport(containers, LeekSim.engine.evaluate(readInput()));
+      var report = LeekSim.engine.evaluate(readInput());
+      syncSelects(report.input); // 回写：所见即所得（静默，D6）
+      results.renderReport(containers, report);
     } catch (err) {
-      containers.scenario.textContent = '';
-      containers.counter.textContent = '';
-      containers.analysis.textContent = '';
-      containers.meta.textContent = '';
-      results.renderError(containers.scenario);
+      // I-06：容器全缺时静默吞掉（已无更多可做的兜底），不二次抛错
+      if (containers.scenario) {
+        containers.scenario.textContent = '';
+        containers.counter.textContent = '';
+        containers.analysis.textContent = '';
+        containers.meta.textContent = '';
+        results.renderError(containers.scenario);
+      }
     }
   }
 

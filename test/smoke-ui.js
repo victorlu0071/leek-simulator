@@ -51,7 +51,6 @@ function check(desc, ok) {
 var LeekSim = globalThis.LeekSim;
 var model = LeekSim.data.model;
 var results = LeekSim.ui.results;
-var form = LeekSim.ui.form;
 
 // 3) 手动触发 DOMContentLoaded → boot()：建表单 + 绑事件 + 首屏自动推演
 document._fireDOMContentLoaded();
@@ -173,13 +172,68 @@ probe = document.createElement('div');
 results.renderError(probe);
 check('防御：renderError → 错误条文案', probe.textContent === '推演出现异常，请点击「重置为默认值」后重试。');
 
-// ── 断言组 (7) 静态红线扫描 ─────────────────────────────────────────
+// ── 断言组 (7) 回写实证（D6 静默回写：所见即所得）────────────────────
+sel('trend').value = 'flat';
+sel('pattern').value = 'trending';
+sel('trend').dispatchEvent(new Event('change'));
+check('回写：flat+trending 被引擎折叠后 sel-pattern 回写为 ranging（实际生效值）',
+  sel('pattern').value === 'ranging');
+check('回写：sel-trend 保持 flat（折叠只动 pattern）', sel('trend').value === 'flat');
+document.getElementById('btn-reset').dispatchEvent(new Event('click')); // 复位回默认，不影响后续断言组
+
+// ── 断言组 (8) 渲染抽查（2430 组合按索引等距确定性抽 10 组：渲染不空白硬证据）───
+var combos = [];
+model.ENUMS.trend.forEach(function (trend) {
+  model.ENUMS.pattern.forEach(function (pattern) {
+    model.ENUMS.duration.forEach(function (duration) {
+      model.ENUMS.magnitude.forEach(function (magnitude) {
+        model.ENUMS.sentiment.forEach(function (sentiment) {
+          model.ENUMS.volume.forEach(function (volume) {
+            model.ENUMS.position.forEach(function (position) {
+              combos.push({
+                trend: trend, pattern: pattern, duration: duration, magnitude: magnitude,
+                factors: { sentiment: sentiment, volume: volume, position: position }
+              });
+            });
+          });
+        });
+      });
+    });
+  });
+});
+var samples = [];
+for (var si = 0; si < 10; si++) {
+  samples.push(combos[Math.floor(si * combos.length / 10)]);
+}
+// 必须覆盖 flat+trending 折叠组：等距抽样未命中时在取样表中显式替换末位样本
+if (!samples.some(function (c) { return c.trend === 'flat' && c.pattern === 'trending'; })) {
+  samples[samples.length - 1] = combos.filter(function (c) {
+    return c.trend === 'flat' && c.pattern === 'trending';
+  })[0];
+}
+check('渲染抽查：10 组抽样含 flat+trending 折叠组',
+  samples.some(function (c) { return c.trend === 'flat' && c.pattern === 'trending'; }));
+var containers = { scenario: outScenario, counter: outCounter, analysis: outAnalysis, meta: outMeta };
+samples.forEach(function (combo, i) {
+  results.renderReport(containers, LeekSim.engine.evaluate(combo));
+  var comboKey = combo.trend + '/' + combo.pattern + '/' + combo.duration + '/' + combo.magnitude +
+    '/' + combo.factors.sentiment + '/' + combo.factors.volume + '/' + combo.factors.position;
+  check('渲染抽查：第 ' + (i + 1) + ' 组（' + comboKey + '）三容器 textContent 非空',
+    outScenario.textContent.length > 0 && outCounter.textContent.length > 0 && outAnalysis.textContent.length > 0);
+});
+// 恢复默认组合重渲染一次（不影响后续红线扫描组，红线只读源码不读 DOM）
+results.renderReport(containers, LeekSim.engine.evaluate({
+  trend: 'up', pattern: 'trending', duration: 'mid', magnitude: 'mid',
+  factors: { sentiment: 'neutral', volume: 'flat', position: 'none' }
+}));
+
+// ── 断言组 (9) 静态红线扫描 ─────────────────────────────────────────
 // import/export 红线按行扫描并跳过注释行（//、/*、* 开头），降低注释正文误报；
 // 正则覆盖 import( 动态导入、import{/export{ 无空格解构及裸 specifier 写法
 var REDLINES = [
   ['innerHTML', /innerHTML/, false],
   ['insertAdjacentHTML', /insertAdjacentHTML/, false],
-  ['import（ES 模块/动态导入）', /\bimport(?:\s*[\({'"]|\s+[A-Za-z_$])/, true],
+  ['import（ES 模块/动态导入）', /\bimport(?:\s*[\({'"]|\s*\*|\s+[A-Za-z_$])/, true],
   ['export（ES 模块）', /\bexport(?:\s*[{*]|\s+(?:default|const|let|var|function|class)\b)/, true],
   ['fetch(', /fetch\(/, false],
   ['XMLHttpRequest', /XMLHttpRequest/, false]

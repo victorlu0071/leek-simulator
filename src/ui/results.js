@@ -104,7 +104,7 @@
   function renderMeta(container, meta) {
     var text = '命中规则 ' + meta.matchedRuleCount + ' 条';
     if (meta.fallbackUsed) {
-      text += ' ｜ 已启用通用兜底推演';
+      text += '｜ 已启用通用兜底推演';
     }
     container.textContent = text;
   }

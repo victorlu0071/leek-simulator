@@ -73,18 +73,21 @@
 /* C4 推演说明：14px 次要色 */
 .step-reason {
   font-size: var(--text-label);
+  line-height: 1.4;
   color: var(--color-text-secondary);
 }
 
 /* C4 依据行：13px muted，恒可见（可解释性核心卖点） */
 .trace-line {
   font-size: var(--text-small);
+  line-height: 1.5;
   color: var(--color-text-muted);
 }
 
 /* C5 关联标注：13px muted */
 .counter-ref {
   font-size: var(--text-small);
+  line-height: 1.5;
   color: var(--color-text-muted);
 }
 
@@ -114,12 +117,14 @@
 /* C6 双向关联行：13px muted */
 .bias-steps {
   font-size: var(--text-small);
+  line-height: 1.5;
   color: var(--color-text-muted);
 }
 
 /* 空态占位文案：13px muted */
 .empty-line {
   font-size: var(--text-small);
+  line-height: 1.5;
   color: var(--color-text-muted);
 }
 
@@ -131,5 +136,6 @@
 /* C7 meta 行：13px muted，位于结果区末尾 */
 .meta-line {
   font-size: var(--text-small);
+  line-height: 1.5;
   color: var(--color-text-muted);
 }

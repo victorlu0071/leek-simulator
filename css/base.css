@@ -78,6 +78,7 @@ header {
 
 .tagline {
   font-size: var(--text-label);
+  line-height: 1.4;
   color: var(--color-text-secondary);
 }
 
@@ -98,4 +99,15 @@ select:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+/* C8 页脚：免责声明行（03-UI-SPEC D2；全引既有 token，单列自然换行无断点特例） */
+.site-footer {
+  margin-top: var(--space-xl);
+}
+
+.footer-disclaimer {
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
 }

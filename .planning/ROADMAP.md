@@ -94,12 +94,16 @@ Plans:
   2. 极端/边界输入组合下有合理的兜底输出，不出现空白或报错
   3. 页面在移动端和桌面端均可正常使用
 
-**Plans**: TBD
+**Plans**: 1/2 plans executed
 
 Plans:
+
+- [x] 03-01-PLAN.md
+- [ ] 03-02-PLAN.md
+
 **Wave 1**
 
-- [ ] 03-01: 体验打磨与边界情况处理
+- [x] 03-01: 体验打磨与边界情况处理
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
@@ -114,4 +118,4 @@ Phases execute in numeric order: 1 → 2 → 3
 |-------|----------------|--------|-----------|
 | 1. 行为金融规则引擎 | 3/3 | Complete    | 2026-08-04 |
 | 2. 输入表单与结果展示 | 2/2 | Complete    | 2026-08-04 |
-| 3. 打磨与静态部署 | 0/2 | Not started | - |
+| 3. 打磨与静态部署 | 1/2 | In Progress|  |
