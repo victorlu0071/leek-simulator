@@ -17,11 +17,12 @@
 - 输出反向操作建议（与剧本逐步 1:1 对应）— Validated in Phase 1
 - 行为金融心理机制剖析（按偏差聚合，附学术科普）— Validated in Phase 1
 - 每条输出可追溯到触发规则（ruleIds/biasIds）；纯前端运行零外部 API — Validated in Phase 1
+- 市场环境变量输入体系（7 个原生 select 数据驱动表单，即时推演+重置，默认值首屏自动推演）— Validated in Phase 2: 输入表单与结果展示
+- 结果展示界面（剧本→反向建议→心理剖析线性三段，依据行恒可见，剖析带"见于第 N 步"回溯）— Validated in Phase 2
 
 ### Active
 
-- [ ] 市场环境变量输入体系（大盘涨跌、下跌/震荡形态、幅度、其他因子，维度由行为金融模型推导设计）— 数据模型已建（Phase 1），完整表单界面属 Phase 2
-- [ ] 网页应用形态，纯前端静态站，打开即用 — 最简演示页已通（Phase 1），部署打磨属 Phase 3
+- [ ] 网页应用形态，纯前端静态站，打开即用 — 完整表单与结果界面已通（Phase 2，含真实 Chrome e2e 实证），部署与视觉打磨属 Phase 3
 
 ### Out of Scope
 
@@ -56,6 +57,8 @@
 | 输出包含反向操作建议 | 用户明确需要"剧本+反向建议"，而非只给剧本 | ✓ Phase 1 |
 | 经典 script 标签 + window.LeekSim 命名空间（弃 ES Modules） | file:// 协议禁止 module 加载，与"双击即运行"冲突；用户拍板分层与免构建兼得 | ✓ Phase 1 |
 | 规则合并语义：显式 priority + 无 slot modifier 并入 mid 步骤 | 避免隐式截断，scenario 恒在 3-5 步 | ✓ Phase 1 |
+| 单页分区 + 原生 select 数据驱动表单 + 即时推演 | 零依赖约束下最简单可靠的交互；UI-SPEC 契约化（D1-D16） | ✓ Phase 2 |
+| 三层测试：node 冒烟 + 手写 DOM stub 冒烟 + 无头 Chrome CDP e2e | 零 npm 依赖下兼顾速度、覆盖率与真实浏览器实证 | ✓ Phase 2 |
 
 ## Evolution
 
@@ -75,4 +78,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-08-04 after Phase 1 completion*
+*Last updated: 2026-08-04 after Phase 2 completion*
