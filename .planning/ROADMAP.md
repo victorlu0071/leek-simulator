@@ -14,7 +14,7 @@
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: 行为金融规则引擎** - 偏差库 + 规则引擎 + 三类输出，最简演示页验证核心闭环 (completed 2026-08-04)
-- [ ] **Phase 2: 输入表单与结果展示** - 完整变量输入表单与结构化结果展示界面
+- [x] **Phase 2: 输入表单与结果展示** - 完整变量输入表单与结构化结果展示界面 (completed 2026-08-04)
 - [ ] **Phase 3: 打磨与静态部署** - 体验打磨，部署为打开即用的纯静态站点
 
 ## Phase Details
@@ -67,12 +67,12 @@ Plans:
   4. 结果页分区清晰展示：韭菜剧本、反向操作建议、心理机制剖析
   5. 用户可修改变量并重新推演，无需刷新页面
 
-**Plans**: 1/2 plans executed
+**Plans**: 2/2 plans complete
 
 Plans:
 
 - [x] 02-01-PLAN.md
-- [ ] 02-02-PLAN.md
+- [x] 02-02-PLAN.md
 
 **Wave 1**
 
@@ -109,5 +109,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. 行为金融规则引擎 | 3/3 | Complete    | 2026-08-04 |
-| 2. 输入表单与结果展示 | 1/2 | In Progress|  |
+| 2. 输入表单与结果展示 | 2/2 | Complete   | 2026-08-04 |
 | 3. 打磨与静态部署 | 0/2 | Not started | - |
