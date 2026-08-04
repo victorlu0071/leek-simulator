@@ -55,3 +55,43 @@
 ## 处置建议
 
 W-01 建议在本阶段收口前修（改动限于 e2e 汇总输出与一次重试，~15 行）；I-01～I-05 可一并顺手修（均 ≤5 行）；I-06～I-08 可留 Phase 3 打磨。均不阻塞 Phase 2 功能验收。
+
+---
+
+# 复审轮 2/3（修复后复核，commit a7cd411）
+
+**Reviewer:** gsd-code-reviewer（复审）
+**Verdict: ISSUES FOUND（仅 1 条新 INFO，非阻塞；W-01 与 I-01~I-05 修复全部核验通过）**
+
+## 逐条核对（行号证据）
+
+- **W-01 fixed ✓** — `test/e2e-chrome.js:322-349`：CDP 失败换端口重试一次（327-329），仍失败降级 dump-dom 并置 `degraded=true`（332-333），末行 `E2E-CHROME DEGRADED` + 退出码 2（346-349），与全绿 OK/0 区分；头注释 10-11 行同步。语义闭环正确。
+- **I-01 fixed ✓** — `test/e2e-chrome.js:255`：重置改乱逻辑改为「末位==默认则取首位」`(last===defs[i])?s.options[0].value:last`，与 smoke-ui 断言组 (4)（`test/smoke-ui.js:114`）对齐，sel-position 空转消除。
+- **I-02 fixed ✓** — `test/helpers/dom-stub.js:53-62`（`unregisterSubtree` 递归注销 id + 清 parentNode）、`99-105`（textContent setter 调用之）、`132-143`（appendChild 先摘旧父）。探针实证：清空后 getElementById 子孙均返回 null，reparent 后旧父 children=0。
+- **I-03 fixed ✓** — `test/helpers/dom-stub.js:108-125`：SELECT value accessor 校验 option 集合，非法值置 `''`。探针实证：赋 `'zzz'` → `''`，赋合法值正常。
+- **I-04 fixed ✓** — `test/smoke-ui.js:177-207`：按行扫描跳过 `//`/`/*`/`*` 开头注释行；正则收紧覆盖 `import(`、`import{`、`export{`、`export *`、裸 specifier，不误伤 `important`/`exporter`。13/14 探针样例符合预期（1 例 MISS 见 N-01）。
+- **I-05 fixed ✓** — `test/e2e-chrome.js:141,147-153`（connect 10s 超时 reject）、`164-169`（send 每条 pending 10s 超时，message 回调 clearTimeout 183 行）。超时抛错经 main() 走重试/降级，无挂起路径。
+- **I-06 / I-07 / I-08 deferred，未被误改 ✓** — `src/ui/form.js:126-132` catch 分支原样；`index.html:38` out-meta 仍无 aria-live；`test/smoke-ui.js:54` 死变量 `var form` 仍在。
+
+## 验证证据（本机实跑，复审轮）
+
+| 命令 | 退出码 | 结果 |
+|------|--------|------|
+| `node test/smoke-data.js` | 0 | SMOKE-DATA OK |
+| `node test/smoke-engine.js` | 0 | SMOKE-ENGINE OK |
+| `node test/smoke-ui.js` | 0 | 83/83 PASS，SMOKE-UI OK |
+| `node test/e2e-chrome.js` | 0 | CDP 主路线 11/11 PASS，E2E-CHROME OK |
+
+## 探针结果（node -e 内联，零文件写入）
+
+1. 红线正则 14 样例自检：13 OK；**`import * as ns from 'x'`（namespace import）漏检**。
+2. stub 探针：textContent 清空注销子孙 id ✓、appendChild reparent ✓、select.value 非法置空 ✓。
+
+## 新发现
+
+- **N-01（INFO）红线 import 正则漏 namespace import** — `test/smoke-ui.js:182`
+  `\bimport(?:\s*[\({'"]|\s+[A-Za-z_$])` 的 `\s+` 分支字符集不含 `*`，`import * as ns from 'x'` 为合法 ES 模块写法但不命中（假绿）。上一轮旧正则同样漏，修复收紧时未补齐。最小修复：字符集加 `*`，即 `\s+[A-Za-z_$*]`。两被扫文件为项目手写源码、本就无 ES 模块语法，属纵深防御盲区，不阻塞验收。
+
+## 复审结论
+
+W-01 与 I-01~I-05 修复落地正确、无回归、无新引入健壮性问题（端口重试/超时逻辑闭环，stub 注销语义与浏览器对齐）；I-06~I-08 按记录 deferred 且未被误改。新增 N-01（INFO）建议与 I-06~I-08 一并留 Phase 3 处理（1 字符改动）。**功能与测试体系可验收。**
