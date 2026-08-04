@@ -51,7 +51,7 @@ Plans:
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
-- [ ] 01-03: 最简演示页串联核心闭环
+- [x] 01-03: 最简演示页串联核心闭环
 
 ### Phase 2: 输入表单与结果展示
 
@@ -100,6 +100,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. 行为金融规则引擎 | 3/3 | Complete   | 2026-08-04 |
+| 1. 行为金融规则引擎 | 3/3 | Complete    | 2026-08-04 |
 | 2. 输入表单与结果展示 | 0/2 | Not started | - |
 | 3. 打磨与静态部署 | 0/2 | Not started | - |
