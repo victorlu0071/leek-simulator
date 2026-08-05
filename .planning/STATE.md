@@ -4,10 +4,10 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 0
 status: Awaiting next milestone
-stopped_at: Phase 3 executed (deployed live + online e2e 11/11)，pending code review + verifier
-last_updated: "2026-08-04T16:53:16.062Z"
+stopped_at: v1.0 milestone shipped + archived + cleaned up，站点线上运行中 https://victorlu0071.github.io/leek-simulator/
+last_updated: "2026-08-04T17:10:00.000Z"
 last_activity: 2026-08-04
-last_activity_desc: Milestone v1.0 completed and archived
+last_activity_desc: Milestone v1.0 completed, archived, phase dirs cleaned up
 progress:
   total_phases: 3
   completed_phases: 3
@@ -24,7 +24,7 @@ current_phase_name: 打磨与静态部署
 See: .planning/PROJECT.md (updated 2026-08-04)
 
 **Core value:** 用行为金融学的严谨模型推演韭菜会怎么做，让用户看到剧本后能反向操作
-**Current focus:** Phase 3 — 打磨与静态部署（已上线，待 verify）
+**Current focus:** v1.0 已交付上线 — https://victorlu0071.github.io/leek-simulator/
 
 ## Current Position
 
